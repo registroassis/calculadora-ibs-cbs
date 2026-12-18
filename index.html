@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora IBS e CBS</title>
+<meta name="claude:search" content="Calculadora para a equipe do cartório: digita-se o valor total geral e o imposto municipal, e a página calcula a base, o IBS (0,1%), a CBS (10,4%), os 5% sobre esses tributos e o total final (total geral + IBS + CBS + 5%). Visual limpo em azul-marinho e dourado, com o passo a passo do cálculo e botão para copiar o resultado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0b1626);--card:light-dark(#fff,#13233a);--ink:light-dark(#14213d,#e8edf5);--mute:light-dark(#5b6b85,#9fb0c8);--line:light-dark(#dfe4ee,#243856);--navy:#0f2547;--gold:#c9a24a;--goldi:light-dark(#8a6a1f,#e2c27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+header div{max-width:960px;margin:auto;padding:22px 20px}
+header small{color:var(--gold);font-weight:600;font-size:14px}
+header h1{margin:4px 0 0;font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:700}
+main{max-width:960px;margin:auto;padding:24px 20px 40px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+h2{margin:0 0 16px;font-size:18px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.f{margin-bottom:18px}
+.in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
+.in:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #c9a24a40}
+.in span{color:var(--mute);font-weight:600}
+input{flex:1;border:0;background:transparent;color:var(--ink);font:600 20px "Hanken Grotesk",sans-serif;padding:12px 8px;outline:0;min-height:48px;width:100%}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.note{color:var(--mute);font-size:13px;margin:14px 0 0}
+</style>
+<header><div><small>Registro de Imóveis – Assis/SP</small><h1>Calculadora IBS e CBS</h1></div></header>
+<main>
+<section>
+<h2>Valores</h2>
+<div class="f"><label for="total">Valor total geral</label><div class="in"><span>R$</span><input id="total" inputmode="decimal" autocomplete="off" placeholder="0,00"></div></div>
+<div class="f"><label for="im">Imposto municipal (IM)</label><div class="in"><span>R$</span><input id="im" inputmode="decimal" autocomplete="off" placeholder="0,00"></div></div>
+<div class="btns"><button class="pri" id="copy" type="button">Copiar resultado</button><button id="clear" type="button">Limpar</button></div>
+<p class="note">O cálculo é atualizado enquanto você digita. Pode usar ponto para milhar e vírgula para centavos.</p>
+</section>
+<style>
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.res small{color:var(--gold);font-weight:600;font-size:14px}
+.res b{display:block;font-size:clamp(30px,6vw,42px);line-height:1.1;margin-top:4px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row span{color:var(--mute)}
+.row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.sub strong{color:var(--goldi)}
+</style>
+<section>
+<h2>Resultado a cobrar</h2>
+<div class="res"><small>Total final (total geral + IBS + CBS + 5%)</small><b id="final">R$ 0,00</b></div>
+<div class="row"><span>1. Base (total geral − IM)</span><strong id="base">R$ 0,00</strong></div>
+<div class="row"><span>2. IBS (0,1% da base)</span><strong id="ibs">R$ 0,00</strong></div>
+<div class="row"><span>3. CBS (10,4% da base)</span><strong id="cbs">R$ 0,00</strong></div>
+<div class="row"><span>4. IBS + CBS</span><strong id="trib">R$ 0,00</strong></div>
+<div class="row sub"><span>5. 5% sobre (IBS + CBS)</span><strong id="cinco">R$ 0,00</strong></div>
+<div class="row"><span>6. Total geral + IBS + CBS + 5%</span><strong id="final2">R$ 0,00</strong></div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=s=>{s=(s||'').replace(/[^\d,.-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isNaN(n)?0:n};
+const r2=n=>Math.round(n*100)/100;
+let last='';
+function calc(){
+const t=num($('total').value),im=num($('im').value);
+const base=r2(t-im),ibs=r2(base*0.001),cbs=r2(base*0.104),trib=r2(ibs+cbs),cinco=r2(trib*0.05),fin=r2(t+trib+cinco);
+const v={base,ibs,cbs,trib,cinco,final:fin,final2:fin};
+for(const k in v)$(k).textContent=fmt(v[k]);
+last=`Total geral: ${fmt(t)}\nImposto municipal: ${fmt(im)}\nBase: ${fmt(base)}\nIBS (0,1%): ${fmt(ibs)}\nCBS (10,4%): ${fmt(cbs)}\nIBS + CBS: ${fmt(trib)}\n5% de IBS + CBS: ${fmt(cinco)}\nTotal final: ${fmt(fin)}`;
+}
+for(const id of['total','im'])$(id).addEventListener('input',calc);
+$('clear').addEventListener('click',()=>{$('total').value='';$('im').value='';calc();$('total').focus()});
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText(last);b.textContent='Copiado!'}catch(e){b.textContent='Não foi possível copiar'}setTimeout(()=>b.textContent='Copiar resultado',1800)});
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
