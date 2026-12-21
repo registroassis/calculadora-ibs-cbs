@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora IBS e CBS</title>
-<meta name="claude:search" content="Calculadora para a equipe do cartório: digita-se o valor total geral e o imposto municipal, e a página calcula a base, o IBS (0,1%), a CBS (10,4%), os 5% sobre esses tributos e o total final (total geral + IBS + CBS + 5%). Visual limpo em azul-marinho e dourado, com o passo a passo do cálculo e botão para copiar o resultado.">
+<meta name="claude:search" content="Calculadora para a equipe do cartório: digita-se o valor total geral e o imposto municipal, e a página calcula a base, o IBS (0,1%), a CBS (10,4%), os 5% sobre esses tributos, a diferença a cobrar do cliente e o total final (total geral + IBS + CBS + 5%). Visual limpo em azul-marinho e dourado, com o passo a passo do cálculo e botão para copiar o resultado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -55,6 +55,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row span{color:var(--mute)}
 .row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
 .row.sub strong{color:var(--goldi)}
+.row.dif{background:light-dark(#fbf3df,#2a2410);margin:6px -10px;padding:12px 10px;border-radius:8px;border-bottom:0}
+.row.dif span{color:var(--ink);font-weight:600}
+.row.dif strong{color:var(--goldi);font-size:18px}
 </style>
 <section>
 <h2>Resultado a cobrar</h2>
@@ -64,7 +67,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <div class="row"><span>3. CBS (10,4% da base)</span><strong id="cbs">R$ 0,00</strong></div>
 <div class="row"><span>4. IBS + CBS</span><strong id="trib">R$ 0,00</strong></div>
 <div class="row sub"><span>5. 5% sobre (IBS + CBS)</span><strong id="cinco">R$ 0,00</strong></div>
-<div class="row"><span>6. Total geral + IBS + CBS + 5%</span><strong id="final2">R$ 0,00</strong></div>
+<div class="row dif"><span>6. Diferença a cobrar do cliente (item 4 + item 5)</span><strong id="dif">R$ 0,00</strong></div>
+<div class="row"><span>7. Total geral + diferença</span><strong id="final2">R$ 0,00</strong></div>
 </section>
 </main>
 <script>
@@ -76,10 +80,10 @@ const r2=n=>Math.round(n*100)/100;
 let last='';
 function calc(){
 const t=num($('total').value),im=num($('im').value);
-const base=r2(t-im),ibs=r2(base*0.001),cbs=r2(base*0.104),trib=r2(ibs+cbs),cinco=r2(trib*0.05),fin=r2(t+trib+cinco);
-const v={base,ibs,cbs,trib,cinco,final:fin,final2:fin};
+const base=r2(t-im),ibs=r2(base*0.001),cbs=r2(base*0.104),trib=r2(ibs+cbs),cinco=r2(trib*0.05),dif=r2(trib+cinco),fin=r2(t+dif);
+const v={base,ibs,cbs,trib,cinco,dif,final:fin,final2:fin};
 for(const k in v)$(k).textContent=fmt(v[k]);
-last=`Total geral: ${fmt(t)}\nImposto municipal: ${fmt(im)}\nBase: ${fmt(base)}\nIBS (0,1%): ${fmt(ibs)}\nCBS (10,4%): ${fmt(cbs)}\nIBS + CBS: ${fmt(trib)}\n5% de IBS + CBS: ${fmt(cinco)}\nTotal final: ${fmt(fin)}`;
+last=`Total geral: ${fmt(t)}\nImposto municipal: ${fmt(im)}\nBase: ${fmt(base)}\nIBS (0,1%): ${fmt(ibs)}\nCBS (10,4%): ${fmt(cbs)}\nIBS + CBS: ${fmt(trib)}\n5% de IBS + CBS: ${fmt(cinco)}\nDiferença a cobrar do cliente: ${fmt(dif)}\nTotal final: ${fmt(fin)}`;
 }
 for(const id of['total','im'])$(id).addEventListener('input',calc);
 $('clear').addEventListener('click',()=>{$('total').value='';$('im').value='';calc();$('total').focus()});
