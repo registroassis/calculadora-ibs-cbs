@@ -49,7 +49,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <style>
 .res{background:var(--navy);color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px}
 .res small{color:var(--gold);font-weight:600;font-size:14px}
-.res b{display:block;font-size:clamp(30px,6vw,42px);line-height:1.1;margin-top:4px}
+.res b{display:block;font-size:clamp(34px,7vw,48px);line-height:1.1;margin-top:4px;color:var(--gold)}
+.tf{border-top:1px solid #ffffff30;margin-top:14px;padding-top:12px}
+.tf small{color:#c9d4e6}
+.tf b{font-size:clamp(26px,5vw,34px);color:#fff}
 .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .row:last-child{border-bottom:0}
 .row span{color:var(--mute)}
@@ -61,7 +64,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 <section>
 <h2>Resultado a cobrar</h2>
-<div class="res"><small>Total final (total geral + IBS + CBS + 5%)</small><b id="final">R$ 0,00</b></div>
+<div class="res"><small>Diferença a cobrar do cliente (IBS + CBS + 5%)</small><b id="dif0">R$ 0,00</b><div class="tf"><small>Total final (total geral + diferença)</small><b id="final">R$ 0,00</b></div></div>
 <div class="row"><span>1. Base (total geral − IM)</span><strong id="base">R$ 0,00</strong></div>
 <div class="row"><span>2. IBS (0,1% da base)</span><strong id="ibs">R$ 0,00</strong></div>
 <div class="row"><span>3. CBS (10,4% da base)</span><strong id="cbs">R$ 0,00</strong></div>
@@ -81,7 +84,7 @@ let last='';
 function calc(){
 const t=num($('total').value),im=num($('im').value);
 const base=r2(t-im),ibs=r2(base*0.001),cbs=r2(base*0.104),trib=r2(ibs+cbs),cinco=r2(trib*0.05),dif=r2(trib+cinco),fin=r2(t+dif);
-const v={base,ibs,cbs,trib,cinco,dif,final:fin,final2:fin};
+const v={base,ibs,cbs,trib,cinco,dif,dif0:dif,final:fin,final2:fin};
 for(const k in v)$(k).textContent=fmt(v[k]);
 last=`Total geral: ${fmt(t)}\nImposto municipal: ${fmt(im)}\nBase: ${fmt(base)}\nIBS (0,1%): ${fmt(ibs)}\nCBS (10,4%): ${fmt(cbs)}\nIBS + CBS: ${fmt(trib)}\n5% de IBS + CBS: ${fmt(cinco)}\nDiferença a cobrar do cliente: ${fmt(dif)}\nTotal final: ${fmt(fin)}`;
 }
